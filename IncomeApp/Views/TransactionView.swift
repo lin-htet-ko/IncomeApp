@@ -8,11 +8,37 @@
 import SwiftUI
 
 struct TransactionView: View {
+    let transaction: TransactionModel
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack {
+            HStack {
+                Spacer()
+                Text("13/11/24")
+                Spacer()
+            }.padding(.vertical, 5).font(.system(size: 14))
+                .background(Color.lightGrayShade)
+                .clipShape(RoundedRectangle(cornerRadius: 5))
+            HStack {
+                Image(systemName: transaction.type == TransactionTypeModel.expense ? "arrow.down.forward" : "arrow.up.forward")
+                    .font(.system(size: 16, weight: .bold))
+                    .foregroundStyle(transaction.type == TransactionTypeModel.expense ? Color.red : Color.green)
+                VStack(alignment: .leading, spacing: 5) {
+                    HStack {
+                        Text(transaction.title)
+                            .font(.system(size: 15, weight: .bold))
+                        Spacer()
+                        Text(String(transaction.amount))
+                            .font(.system(size: 15, weight: .bold))
+                    }
+                    Text("Completed")
+                        .font(.system(size: 15))
+                }
+            }
+        }.listRowSeparator(.hidden)
     }
 }
 
+
 #Preview {
-    TransactionView()
+    TransactionView(transaction: TransactionModel(title: "Apple", amount: 5.0, type: .expense, date: Date()))
 }

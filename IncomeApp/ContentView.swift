@@ -8,14 +8,20 @@
 import SwiftUI
 
 struct ContentView: View {
+    
+    @State private var transactions: [TransactionModel] = [
+        TransactionModel(title: "Apple", amount: 5.0, type: .expense, date: Date()),
+        TransactionModel(title: "Apple", amount: 5.0, type: .expense, date: Date())
+    ]
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        VStack{
+            List {
+                ForEach(transactions) { transaction in
+                    TransactionView(transaction: transaction)
+                }
+            }.scrollContentBackground(.hidden)
         }
-        .padding()
     }
 }
 
